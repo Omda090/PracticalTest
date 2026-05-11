@@ -1,0 +1,30 @@
+﻿@model RequestCreateViewModel
+
+@{
+    ViewData["Title"] = "Edit Request";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="fw-bold mb-1">Edit Request</h2>
+        <p class="text-muted mb-0">Update request information before it is resolved or closed.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</div>
+
+<div class="page-card form-card">
+    <div class="card-body">
+        <form asp-action="Edit" asp-route-id="@ViewBag.RequestId" method="post">
+            <partial name="_RequestFormFields" model="Model" />
+
+            <div class="mt-4 action-buttons">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                <a asp-action="Details" asp-route-id="@ViewBag.RequestId" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

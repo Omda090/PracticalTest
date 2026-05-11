@@ -1,0 +1,160 @@
+﻿@using PracticalTest.Application.ViewModels
+@model AdminRequestListViewModel
+
+@{
+    ViewData["Title"] = "Admin Requests";
+
+    string GetStatusClass(RequestStatus status) => status switch
+    {
+        RequestStatus.New => "badge-soft-primary",
+        RequestStatus.InProgress => "badge-soft-warning",
+        RequestStatus.Resolved => "badge-soft-success",
+        RequestStatus.Closed => "badge-soft-secondary",
+        _ => "badge-soft-secondary"
+    };
+
+    string GetPriorityClass(RequestPriority priority) => priority switch
+    {
+        RequestPriority.Low => "badge-soft-success",
+        RequestPriority.Medium => "badge-soft-warning",
+        RequestPriority.High => "badge-soft-danger",
+        _ => "badge-soft-secondary"
+    };
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="fw-bold mb-1">Admin Request Management</h2>
+        <p class="text-muted mb-0">View all requests, filter them, change status, and assign employees.</p>
+    </div>
+</div>
+
+<div class="page-card filter-card">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-3">
+                <label asp-for="Status" class="form-label">Status</label>
+                <select asp-for="Status" asp-items="Html.GetEnumSelectList<RequestStatus>()" class="form-select">
+                    <option value="">All Statuses</option>
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <label asp-for="Priority" class="form-label">Priority</label>
+                <select asp-for="Priority" asp-items="Html.GetEnumSelectList<RequestPriority>()" class="form-select">
+                    <option value="">All Priorities</option>
+                </select>
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="FromDate" class="form-label">From Date</label>
+                <input asp-for="FromDate" class="form-control" type="date" />
+            </div>
+
+            <div class="col-md-2">
+                <label asp-for="ToDate" class="form-label">To Date</label>
+                <input asp-for="ToDate" class="form-control" type="date" />
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end gap-2">
+                <button type="submit" class="btn btn-dark w-100">Search</button>
+                <a asp-action="Requests" class="btn btn-outline-secondary w-100">Reset</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="page-card">
+    <div class="card-body">
+        @if (Model.Requests.Any())
+        {
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead>
+                        <tr>
+                            <th>Request No.</th>
+                            <th>Subject</th>
+                            <th>Created By</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Created Date</th>
+                            <th>Assigned To</th>
+                            <th>Update</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Requests)
+                        {
+                            <tr>
+                                <td class="fw-semibold">@item.RequestNumber</td>
+                                <td>
+                                    <div class="fw-semibold">@item.Subject</div>
+                                    <small class="text-muted">@item.RequestType - @item.ServiceCategory</small>
+                                </td>
+                                <td>@item.CreatedByUser.FullName</td>
+                                <td>
+                                    <span class="badge @GetPriorityClass(item.Priority)">
+                                        @item.Priority
+                                    </span>
+                                </td>
+                                <td>
+                                    <span class="badge @GetStatusClass(item.Status)">
+                                        @item.Status
+                                    </span>
+                                </td>
+                                <td>@item.CreatedDateUtc.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</td>
+                                <td>@(item.AssignedToUser?.FullName ?? "Not Assigned")</td>
+                                <td style="min-width:260px;">
+                                    <form asp-action="UpdateStatus" method="post" class="d-flex flex-column gap-2">
+                                        <input type="hidden" name="requestId" value="@item.Id" />
+
+                                        <select name="status" class="form-select form-select-sm">
+                                            @foreach (RequestStatus status in Enum.GetValues(typeof(RequestStatus)))
+                                            {
+                                                if (item.Status == status)
+                                                {
+                                                    <option value="@status" selected="selected">@status</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@status">@status</option>
+                                                }
+                                            }
+                                        </select>
+
+                                        <select name="assignedToUserId" class="form-select form-select-sm">
+                                            <option value="">-- Unassigned --</option>
+                                            @foreach (var employee in Model.Employees)
+                                            {
+                                                if (item.AssignedToUserId == employee.Id)
+                                                {
+                                                    <option value="@employee.Id" selected="selected">@employee.FullName</option>
+                                                }
+                                                else
+                                                {
+                                                    <option value="@employee.Id">@employee.FullName</option>
+                                                }
+                                            }
+                                        </select>
+
+                                        <div class="d-flex gap-2">
+                                            <button type="submit" class="btn btn-sm btn-primary w-100">Save</button>
+                                            <a asp-controller="Requests" asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-outline-secondary w-100">Details</a>
+                                        </div>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5">
+                <h5 class="mb-2">No requests found</h5>
+                <p class="text-muted mb-0">Try changing the search filters.</p>
+            </div>
+        }
+    </div>
+</div>

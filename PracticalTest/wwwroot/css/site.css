@@ -1,0 +1,137 @@
+/*html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}*/
+
+html {
+    font-size: 14px;
+}
+
+body {
+    background-color: #f8f9fa;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.page-card {
+    background: #fff;
+    border: 1px solid #e9ecef;
+    border-radius: 1rem;
+    box-shadow: 0 .35rem 1rem rgba(0, 0, 0, 0.05);
+}
+
+    .page-card .card-body,
+    .page-card .card-header,
+    .page-card .card-footer {
+        padding: 1.25rem;
+    }
+
+.filter-card {
+    margin-bottom: 1.5rem;
+}
+
+.badge-soft-success {
+    background-color: #d1e7dd;
+    color: #0f5132;
+}
+
+.badge-soft-warning {
+    background-color: #fff3cd;
+    color: #664d03;
+}
+
+.badge-soft-danger {
+    background-color: #f8d7da;
+    color: #842029;
+}
+
+.badge-soft-primary {
+    background-color: #cfe2ff;
+    color: #084298;
+}
+
+.badge-soft-secondary {
+    background-color: #e2e3e5;
+    color: #41464b;
+}
+
+.description-box {
+    white-space: pre-line;
+    background: #f8f9fa;
+    border-radius: .75rem;
+    padding: 1rem;
+    border: 1px solid #e9ecef;
+}
+
+.form-card {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.login-wrapper {
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    width: 100%;
+    max-width: 460px;
+}
+
+.table td,
+.table th {
+    vertical-align: middle;
+}
+
+.action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.info-label {
+    font-size: .85rem;
+    color: #6c757d;
+    margin-bottom: .2rem;
+}
+
+.info-value {
+    font-weight: 600;
+    margin-bottom: 1rem;
+}

@@ -1,0 +1,39 @@
+﻿@model RequestCreateViewModel
+
+@{
+    ViewData["Title"] = "Create Request";
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="fw-bold mb-1">Create Request</h2>
+        <p class="text-muted mb-0">Submit a new helpdesk/service request.</p>
+    </div>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+</div>
+
+<div class="page-card form-card">
+    <div class="card-body">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <partial name="_RequestFormFields" model="Model" />
+
+            <div class="mt-4">
+                <label asp-for="Attachment" class="form-label">Attachment (Optional)</label>
+                <input asp-for="Attachment" class="form-control" />
+                <span asp-validation-for="Attachment" class="text-danger small"></span>
+                <div class="form-text">
+                    Allowed: PDF, PNG, JPG, DOC, DOCX - Max 5 MB
+                </div>
+            </div>
+
+            <div class="mt-4 action-buttons">
+                <button type="submit" class="btn btn-primary">Submit Request</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

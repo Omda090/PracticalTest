@@ -1,0 +1,37 @@
+﻿@model RequestCreateViewModel
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="RequestType" class="form-label"></label>
+        <input asp-for="RequestType" class="form-control" placeholder="Example: IT Support" />
+        <span asp-validation-for="RequestType" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-6">
+        <label asp-for="ServiceCategory" class="form-label"></label>
+        <input asp-for="ServiceCategory" class="form-control" placeholder="Example: Hardware / Software" />
+        <span asp-validation-for="ServiceCategory" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Subject" class="form-label"></label>
+        <input asp-for="Subject" class="form-control" placeholder="Short title for the request" />
+        <span asp-validation-for="Subject" class="text-danger small"></span>
+    </div>
+
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="6" placeholder="Describe the issue clearly"></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+
+    <div class="col-md-4">
+        <label asp-for="Priority" class="form-label"></label>
+        <select asp-for="Priority" asp-items="Html.GetEnumSelectList<RequestPriority>()" class="form-select">
+            <option value="">-- Select Priority --</option>
+        </select>
+        <span asp-validation-for="Priority" class="text-danger small"></span>
+    </div>
+</div>

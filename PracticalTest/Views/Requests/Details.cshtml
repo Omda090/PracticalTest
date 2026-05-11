@@ -1,0 +1,138 @@
+﻿@using PracticalTest.Domain.Entities
+@model Request
+
+@{
+    ViewData["Title"] = "Request Details";
+
+    string statusClass = Model.Status switch
+    {
+        RequestStatus.New => "badge-soft-primary",
+        RequestStatus.InProgress => "badge-soft-warning",
+        RequestStatus.Resolved => "badge-soft-success",
+        RequestStatus.Closed => "badge-soft-secondary",
+        _ => "badge-soft-secondary"
+    };
+
+    string priorityClass = Model.Priority switch
+    {
+        RequestPriority.Low => "badge-soft-success",
+        RequestPriority.Medium => "badge-soft-warning",
+        RequestPriority.High => "badge-soft-danger",
+        _ => "badge-soft-secondary"
+    };
+}
+
+<div class="page-header">
+    <div>
+        <h2 class="fw-bold mb-1">Request Details</h2>
+        <p class="text-muted mb-0">@Model.RequestNumber</p>
+    </div>
+
+    <div class="action-buttons">
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+
+        @if (Model.Status != RequestStatus.Resolved && Model.Status != RequestStatus.Closed)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Edit</a>
+        }
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="page-card">
+            <div class="card-header border-bottom">
+                <h5 class="mb-0">Request Information</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="info-label">Subject</div>
+                    <div class="info-value">@Model.Subject</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="info-label">Request Type</div>
+                        <div class="info-value">@Model.RequestType</div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="info-label">Service Category</div>
+                        <div class="info-value">@Model.ServiceCategory</div>
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <div class="info-label">Description</div>
+                    <div class="description-box">@Model.Description</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-card mt-4">
+            <div class="card-header border-bottom">
+                <h5 class="mb-0">Attachments</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.Attachments.Any())
+                {
+                    <ul class="list-group list-group-flush">
+                        @foreach (var attachment in Model.Attachments)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                                <div>
+                                    <div class="fw-semibold">@attachment.OriginalFileName</div>
+                                    <small class="text-muted">
+                                        Uploaded: @attachment.UploadedAtUtc.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")
+                                    </small>
+                                </div>
+
+                                <a href="@Url.Content($"~/{attachment.FilePath}")" target="_blank" class="btn btn-sm btn-outline-primary">
+                                    Download
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No attachments uploaded.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="page-card">
+            <div class="card-header border-bottom">
+                <h5 class="mb-0">Status Summary</h5>
+            </div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <div class="info-label">Priority</div>
+                    <span class="badge @priorityClass">@Model.Priority</span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="info-label">Status</div>
+                    <span class="badge @statusClass">@Model.Status</span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="info-label">Created By</div>
+                    <div class="info-value">@Model.CreatedByUser.FullName</div>
+                </div>
+
+                <div class="mb-3">
+                    <div class="info-label">Assigned To</div>
+                    <div class="info-value">@(Model.AssignedToUser?.FullName ?? "Not Assigned")</div>
+                </div>
+
+                <div class="mb-0">
+                    <div class="info-label">Created Date</div>
+                    <div class="info-value">@Model.CreatedDateUtc.ToLocalTime().ToString("dd MMM yyyy hh:mm tt")</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
